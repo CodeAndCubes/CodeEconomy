@@ -9,6 +9,7 @@ import com.mrleonardos.codecore.api.config.ConfigFile;
 import com.mrleonardos.codecore.api.config.ConfigRoles;
 import com.mrleonardos.codecore.api.config.ConfigScope;
 import com.mrleonardos.codecore.api.config.ConfigSpec;
+import com.mrleonardos.codecore.platform.client.ui.Painters;
 import com.mrleonardos.codeeconomy.EconomyConstants;
 import com.mrleonardos.codeeconomy.client.settings.ClientSettings;
 import com.mrleonardos.codeeconomy.common.EconomyBridge;
@@ -59,7 +60,7 @@ public final class ClientBootstrap implements SideBootstrap {
         if (event.type != RenderGameOverlayEvent.ElementType.ALL) {
             return;
         }
-        renderer.render(event.resolution.getScaledWidth(), event.resolution.getScaledHeight());
+        renderer.render(Painters.screen(), event.resolution.getScaledWidth(), event.resolution.getScaledHeight());
     }
 
     /**

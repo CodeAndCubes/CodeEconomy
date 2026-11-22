@@ -6,6 +6,7 @@ import net.minecraft.client.gui.FontRenderer;
 import org.lwjgl.opengl.GL11;
 
 import com.mrleonardos.codecore.api.client.ui.render.Draw;
+import com.mrleonardos.codecore.api.client.ui.render.Painter;
 import com.mrleonardos.codecore.api.client.ui.theme.Theme;
 import com.mrleonardos.codecore.api.config.ConfigFile;
 import com.mrleonardos.codeeconomy.api.Amounts;
@@ -38,7 +39,7 @@ public final class BalanceHudRenderer {
         this.settings = settings;
     }
 
-    public void render(int screenWidth, int screenHeight) {
+    public void render(Painter painter, int screenWidth, int screenHeight) {
         ClientSettings options = settings.get();
         if (!options.enabled || !balance.known()) {
             return;
@@ -61,8 +62,8 @@ public final class BalanceHudRenderer {
 
         GL11.glPushMatrix();
         GL11.glScalef(scale, scale, FLAT);
-        Draw.shadow(left, top, left + width, top + height, SHADOW_SPREAD, SHADOW_ALPHA);
-        Draw.roundedRect(left, top, left + width, top + height, Theme.CORNER, Theme.SURFACE, PANEL_ALPHA);
+        Draw.shadow(painter, left, top, left + width, top + height, SHADOW_SPREAD, SHADOW_ALPHA);
+        Draw.roundedRect(painter, left, top, left + width, top + height, Theme.CORNER, Theme.SURFACE, PANEL_ALPHA);
         font.drawStringWithShadow(text, left + Theme.PADDING, top + Theme.PADDING, Draw.withAlpha(Theme.TEXT, OPAQUE));
         GL11.glPopMatrix();
     }
